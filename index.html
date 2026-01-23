@@ -1,13 +1,141 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>actdom</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/js/main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/images/answer_9571658.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/src/css/style.css" />
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 w-full bg-blue-600 shadow-lg z-50">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+      <a href="/index.html" class="flex items-center space-x-3">
+        <img src="/images/answer_9571658.png" class="h-16" alt="logo computadora" />
+        <span class="text-white font-bold text-xl">DOM Explorer</span>
+      </a>
+      <div class="hidden md:block" id="barraNavegacion">
+        <ul class="flex space-x-8 font-semibold text-white">
+          <li><a href="/index.html" class="border-b-2 border-transparent hover:border-white transition">Inicio</a></li>
+          <li><a href="#que-es-dom" class="border-b-2 border-transparent hover:border-white transition">Qué es DOM</a>
+          </li>
+          <li><a href="#tipos-dom" class="border-b-2 border-transparent hover:border-white transition">Tipos</a></li>
+          <li><a href="#jerarquia-objetos"
+              class="border-b-2 border-transparent hover:border-white transition">Jerarquía</a></li>
+          <li><a href="#ciclo-vida" class="border-b-2 border-transparent hover:border-white transition">Flujo</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sección Qué es DOM -->
+  <section class="pt-32 px-6 md:px-20" id="que-es-dom">
+    <header class="text-center mb-8">
+      <h1 class="text-5xl md:text-6xl font-extrabold text-blue-700 mb-4">¿QUÉ ES DOM?</h1>
+      <p class="text-lg md:text-xl italic text-gray-700">API nativa de JavaScript</p>
+    </header>
+
+    <!-- Imagen representativa del DOM -->
+    <div class="flex justify-center mb-8">
+      <img src="https://i.postimg.cc/V6Yg1xx1/arbol-de-nodos.png" alt="Ilustración del DOM como árbol de nodos"
+        class="w-full max-w-2xl rounded-xl shadow-lg">
+    </div>
+
+    <article class="bg-white p-8 rounded-xl shadow-md border border-gray-200">
+      <p class="mb-4 text-gray-800">El DOM no es solo "el HTML"; es una <strong>estructura de datos</strong> que el
+        navegador genera en memoria al cargar la web. Actúa como un puente que permite a los desarrolladores controlar
+        la página mediante código.</p>
+      <p class="text-gray-800">En el ecosistema de JavaScript, pasamos de un contenido <strong>estático</strong>
+        (HTML/CSS) a uno <strong>dinámico</strong> gracias a esta interfaz.</p>
+    </article>
+  </section>
+
+  <hr class="my-16 border-gray-300">
+
+  <!-- Sección Tipos de DOM -->
+  <section id="tipos-dom" class="px-6 md:px-20">
+    <h2 class="text-3xl font-bold text-center text-blue-700 mb-6">Tipos de DOM</h2>
+    <p class="text-center text-gray-700 mb-12">No existe un solo "DOM". Dependiendo de la tecnología que uses,
+      interactúas con diferentes variantes:</p>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="tipo-card bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">1. DOM Real (Nativo)</h3>
+        <div class="mb-4">
+          <img src="https://i.postimg.cc/28pwSBRL/dom-real-en-navegador.png" alt="DOM real en navegador" class="w-full rounded-lg shadow">
+
+        </div>
+        <p>Es el que genera el navegador por defecto. Es el "árbol" oficial de la página. Cualquier cambio aquí se
+          refleja instantáneamente en la pantalla.</p>
+      </div>
+
+      <div class="tipo-card bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">2. Virtual DOM</h3>
+        <div class="mb-4">
+          <img src="https://i.postimg.cc/FHHJr9R3/virtual-dom.png alt="Representación del Virtual DOM" class="w-full rounded-lg shadow">
+          <!-- Mensaje: Imagen conceptual del Virtual DOM, como un árbol virtual comparado con el real -->
+        </div>
+        <p>Utilizado por frameworks como <strong>React</strong>. Es una copia ligera del DOM real en memoria. Permite
+          comparar cambios de forma ultra rápida antes de actualizar la pantalla real, mejorando el rendimiento.</p>
+      </div>
+
+      <div class="tipo-card bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">3. Shadow DOM</h3>
+        <div class="mb-4">
+          <img src="https://i.postimg.cc/Gmf9bG61/shadow-dom.png" alt="Componente con Shadow DOM encapsulado"
+            class="w-full rounded-lg shadow">
+        </div>
+        <p>Es un DOM "privado" y encapsulado. Permite que un componente tenga su propio HTML y CSS sin que afecte al
+          resto de la página. Es la base de los <strong>Web Components</strong>.</p>
+      </div>
+
+      <div class="tipo-card bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">4. Light DOM</h3>
+        <div class="mb-4">
+          <img src="https://i.postimg.cc/rFQKYvJK/lith-dom.png" alt="Light DOM visible desde afuera" class="w-full rounded-lg shadow">
+        </div>
+        <p>Es el contenido que vive dentro de un componente pero que es visible y accesible desde el exterior (el DOM
+          real que no ha sido encapsulado en el Shadow DOM).</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="my-16 border-gray-300">
+
+  <!-- Jerarquía de objetos -->
+  <section id="jerarquia-objetos" class="px-6 md:px-20">
+    <h2 class="text-3xl font-bold text-blue-700 mb-6 text-center">Jerarquía y Objetos Principales</h2>
+    <p class="mb-6 text-gray-700 text-center">En el DOM de JavaScript, todo se hereda de clases específicas:</p>
+
+    <ul class="list-disc list-inside space-y-2 text-gray-800 text-lg">
+      <li><code class="bg-gray-100 px-2 py-1 rounded">HTMLElement</code>: La representación genérica de cualquier
+        etiqueta.</li>
+      <li><code class="bg-gray-100 px-2 py-1 rounded">Node</code>: La unidad más básica (puede ser un elemento o un
+        simple texto).</li>
+      <li><code class="bg-gray-100 px-2 py-1 rounded">EventTarget</code>: La base que permite que los elementos escuchen
+        "clics" o "scrolls".</li>
+    </ul>
+  </section>
+
+  <hr class="my-16 border-gray-300">
+
+  <!-- Flujo del DOM -->
+  <section id="ciclo-vida" class="px-6 md:px-20 mb-16">
+    <!-- Imagen flujo del DOM -->
+    <div class="flex justify-center mb-6">
+      <img src="https://i.postimg.cc/Mp7rSmnR/funcionamiento-del-flujo.png" alt="Diagrama del flujo del DOM" class="w-full max-w-2xl rounded-xl shadow-lg">
+
+    </div>
+
+    
+  </section>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+
 </html>
